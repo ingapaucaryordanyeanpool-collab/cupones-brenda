@@ -1,0 +1,142 @@
+:root {
+    /* Paleta de la Caja Premium */
+    --vino: #8e1c32;      /* Rojo profundo para acentos y la "cinta" */
+    --dorado: #c5a059;    /* Oro viejo para bordes y detalles */
+    --papel: #f8f5e6;     /* Color crema/hueso para los cupones */
+    --carton: #ece4d0;    /* Color de la caja exterior */
+    --texto: #3d2b1f;     /* Marrón oscuro para el texto (más cálido que el negro) */
+    --sombra-caja: 0 20px 40px rgba(61, 43, 31, 0.3), 0 10px 15px rgba(61, 43, 31, 0.1);
+}
+
+body {
+    margin: 0; padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    color: var(--texto);
+    /* Fondo que simula una superficie de fieltro o madera suave */
+    background: radial-gradient(circle at center, #e6dbc4 0%, #c9bca5 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- EL CONTENEDOR PRINCIPAL (LA CAJA) --- */
+.contenedor {
+    width: 90%;
+    max-width: 550px;
+    margin: 20px auto;
+    /* Textura de caja de cartulina gruesa */
+    background-color: var(--carton);
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+    border-radius: 12px;
+    padding: 35px 25px;
+    /* Borde grueso y sombra profunda para realismo 3D */
+    border: 4px solid #d4c8b4;
+    box-shadow: var(--sombra-caja), inset 0 0 20px rgba(0,0,0,0.05);
+    position: relative;
+    transition: all 0.5s ease-in-out;
+}
+
+/* Efecto de "Tapa" para la pantalla de categorías */
+#pantalla-categorias::before {
+    content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    width: 80%; height: 8px; background: var(--vino); border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.oculto { display: none !important; opacity: 0; transform: scale(0.95); }
+.activo { display: block; opacity: 1; transform: scale(1); }
+
+/* Cabecera */
+.cabecera { text-align: center; margin-bottom: 40px; border-bottom: 2px dashed rgba(197, 160, 89, 0.5); padding-bottom: 20px; }
+.titulo-principal {
+    font-family: 'Cormorant Garamond', serif; font-size: 3rem;
+    color: var(--vino); margin: 0; font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+}
+.subtitulo {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;
+    color: #6d5446; font-style: italic; margin-top: 5px;
+}
+
+/* --- LAS CATEGORÍAS (PILAS DE CUPONES) --- */
+.grid-categorias { display: flex; flex-direction: column; gap: 25px; padding: 10px; }
+
+.tarjeta-cat {
+    /* Apariencia de tarjeta de papel grueso */
+    background: var(--papel);
+    border: 1px solid #e0d8c0;
+    border-radius: 6px; padding: 20px 25px;
+    cursor: pointer; position: relative;
+    /* Sombra que sugiere que hay más debajo */
+    box-shadow:
+        0 1px 0 #ccc, 0 2px 0 #c9c9c9, 0 3px 0 #bbb, 0 4px 0 #b9b9b9, 0 5px 0 #aaa, /* Efecto pila */
+        0 10px 20px rgba(0,0,0,0.1); /* Sombra real */
+    transition: all 0.3s ease;
+    border-left: 4px solid var(--dorado);
+}
+.tarjeta-cat:active { transform: translateY(4px); box-shadow: 0 2px 5px rgba(0,0,0,0.15); }
+
+.tarjeta-cat h3 { margin: 0 0 8px 0; font-size: 1.4rem; font-family: 'Cormorant Garamond', serif; color: var(--vino); }
+.tarjeta-cat p { margin: 0; font-size: 0.9rem; color: #5a4a42; font-weight: 400; }
+
+/* Categoría Candado */
+.bloqueada { background: #e9e4d9; border-color: #d0c8b8; border-left-color: #999; }
+.bloqueada h3 { color: #777; }
+.bloqueada::after { /* Icono de candado grande */
+    content: '🔒'; position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+    font-size: 2rem; opacity: 0.2;
+}
+
+/* --- VISTA INTERIOR DE LA CAJA --- */
+/* Cuando entras a una categoría, el fondo se oscurece un poco como el interior de la caja */
+#pantalla-cupones { background-color: #e6dec8; }
+
+.btn-volver {
+    background: none; border: none; color: var(--vino); font-weight: 600;
+    font-family: 'Montserrat', sans-serif; cursor: pointer; margin-bottom: 25px;
+    padding: 5px 10px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;
+    border: 1px solid var(--vino); border-radius: 4px; display: inline-block;
+}
+
+.titulo-categoria {
+    font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--vino);
+    margin: 0 0 30px 0; text-align: center;
+    /* Línea decorativa debajo del título */
+    background-image: linear-gradient(to right, transparent, var(--dorado), transparent);
+    background-position: bottom; background-size: 100% 2px; background-repeat: no-repeat;
+    padding-bottom: 15px;
+}
+
+/* --- LOS CUPONES INDIVIDUALES (TICKETS) --- */
+.cupon {
+    background: var(--papel); border-radius: 0px; /* Bordes más rectos tipo ticket */
+    padding: 20px; margin-bottom: 15px;
+    /* Borde punteado a la izquierda como si fuera un talonario */
+    border-left: 3px dashed var(--dorado);
+    box-shadow: 0 4px 10px rgba(61, 43, 31, 0.08);
+    display: flex; flex-direction: column; gap: 15px;
+    position: relative;
+    /* Pequeña muesca circular a la izquierda */
+    clip-path: polygon(15px 0%, 100% 0%, 100% 100%, 15px 100%, 0% 55%, 15px 50%, 0% 45%);
+    margin-left: 10px; /* Espacio para la muesca */
+}
+
+.cupon-texto { font-size: 0.95rem; line-height: 1.5; font-weight: 500; color: var(--texto); }
+
+.btn-cobrar {
+    background: var(--vino); color: var(--papel); border: none;
+    padding: 12px; font-weight: 600; font-family: 'Montserrat', sans-serif;
+    cursor: pointer; transition: all 0.2s; font-size: 0.9rem;
+    text-transform: uppercase; letter-spacing: 1px;
+    box-shadow: 0 4px 6px rgba(142, 28, 50, 0.3);
+    align-self: flex-end; /* Botón a la derecha */
+    border-radius: 4px;
+    width: 100%;
+}
+.btn-cobrar:active { transform: scale(0.98); background: #6b1526; }
+
+/* Cupón Reclamado */
+.reclamado { opacity: 0.7; background: #ece4d0; border-left-color: #bbb; box-shadow: none; }
+.reclamado .cupon-texto { text-decoration: line-through; color: #777; }
+.reclamado .btn-cobrar { background: #999; color: #eee; cursor: not-allowed; box-shadow: none; }

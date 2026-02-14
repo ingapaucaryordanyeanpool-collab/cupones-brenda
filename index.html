@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Promesas para Brenda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div id="pantalla-categorias" class="contenedor activo">
+        <div class="cabecera">
+            <h1 class="titulo-principal">Nuestras Promesas</h1>
+            <p class="subtitulo">Elige tu deseo de hoy, mi compañera.</p>
+        </div>
+        
+        <div class="grid-categorias" id="grid-categorias">
+            </div>
+    </div>
+
+    <div id="pantalla-cupones" class="contenedor oculto">
+        <button class="btn-volver" onclick="volverCategorias()">
+            <span>&larr;</span> Volver a las colecciones
+        </button>
+        <div class="cabecera-categoria">
+            <h2 class="titulo-categoria" id="titulo-categoria">Categoría</h2>
+        </div>
+        
+        <div class="lista-cupones" id="lista-cupones">
+            </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
